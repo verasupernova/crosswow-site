@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CROSSWOW Bonus Puzzle</title>
+<meta name="description" content="The CROSSWOW bonus puzzle: five mini puzzles, one letter each, one secret password.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0A1755">
+<link rel="icon" type="image/png" href="/img/icon.png">
+<link rel="apple-touch-icon" href="/img/icon.png">
+<meta property="og:title" content="CROSSWOW Bonus Puzzle">
+<meta property="og:description" content="Five mini puzzles. One letter each. One password. Can you unlock it?">
+<meta property="og:image" content="https://crosswow.com/img/og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Fira+Sans:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,500,1,0&display=block" rel="stylesheet">
+<style>
+:root{color-scheme:light;--navy:#0A1755;--red:#E00808;--yel:#FFD600;--pen:#1C3A96;--green:#0F7A43;--kred:#d7261e;--bg:#fdfbff;--sc:#f2f2fb;--sch:#e8e9f6;--ol:#c4c7dc;--ink:#141a33;--soft:#4b5270;--ez:cubic-bezier(.2,0,0,1);--e1:0 1px 2px #0003,0 1px 3px 1px #0001;--e2:0 1px 2px #0003,0 2px 6px 2px #00000017;--acc:var(--navy)}
+body[data-book=kids]{--acc:var(--kred)}
+body[data-book=christmas]{--acc:var(--green)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Fira Sans",system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-family:"Archivo Black",system-ui,sans-serif;font-weight:400;line-height:1.06;margin:0;text-wrap:balance}
+
+.ms{font-family:"Material Symbols Rounded";font-weight:normal;font-style:normal;font-size:22px;line-height:1;display:inline-block;width:1em;overflow:hidden;white-space:nowrap;font-feature-settings:"liga"}
+.wrap{max-width:920px;margin:0 auto;padding-inline:max(4vw,16px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px 0 20px;border-radius:999px;font:900 15px/1 "Fira Sans",sans-serif;text-decoration:none;border:0;cursor:pointer;background:var(--navy);color:#fff;transition:transform .15s var(--ez),box-shadow .2s var(--ez)}
+.btn:hover{box-shadow:var(--e2)}.btn:active{transform:scale(.97)}
+.btn.y{background:var(--yel);color:var(--navy)}.btn.o{background:transparent;color:var(--navy);box-shadow:inset 0 0 0 2px var(--ol)}
+.btn.t{background:transparent;color:var(--pen);padding:0 14px;min-height:40px}
+:focus-visible{outline:3px solid var(--yel);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* bar */
+.bar{position:sticky;top:0;z-index:20;background:#fff;box-shadow:0 1px 0 var(--sch)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px}
+.bar img{height:34px;display:block}
+.chip{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:6px 14px;font-weight:900;font-size:13px;letter-spacing:.08em;text-transform:uppercase;background:var(--yel);color:var(--navy)}
+
+/* hero */
+.hero{background:var(--navy);color:#fff;position:relative;overflow:hidden;padding:44px 0 36px}
+.hero::before{content:"";position:absolute;right:-90px;top:-90px;width:240px;height:240px;border-radius:50%;background:var(--acc)}
+.hero::after{content:"";position:absolute;left:-60px;bottom:-110px;width:220px;height:220px;border-radius:50%;background:#1C3A96}
+.hero .wrap{position:relative;z-index:1}
+.kick{font:900 13px/1 "Fira Sans";letter-spacing:.14em;text-transform:uppercase;color:var(--yel);margin-bottom:14px}
+.hero h1{font-size:clamp(38px,7vw,64px);padding-left:8px}
+.hero h1 em{font-style:normal;color:var(--yel)}
+.hero p{max-width:560px;margin:14px 0 0;color:#dce4ff;font-weight:800;font-size:18px}
+.hero .mascot{position:absolute;right:max(4vw,16px);bottom:-30px;width:clamp(110px,20vw,190px);z-index:1}
+body[data-book=christmas] .hero .mascot{display:none}
+@media (max-width:640px){body[data-book=kids] .hero p{padding-right:96px}body[data-book=kids] .hero .mascot{width:100px;bottom:-18px}}
+
+/* chooser */
+.choose{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;padding-block:28px 48px}
+.book{display:flex;flex-direction:column;gap:10px;border-radius:28px;padding:24px;text-decoration:none;color:#fff;box-shadow:var(--e1);transition:transform .2s var(--ez),box-shadow .2s var(--ez)}
+.book:hover{transform:translateY(-3px);box-shadow:var(--e2)}
+.book.k{background:var(--kred)}.book.a{background:var(--green)}
+.book b{font:400 26px/1.1 "Archivo Black";transform:skewX(-11deg);transform-origin:0 100%}
+.book span{font-weight:800;color:#ffffffd9}
+.book .go{margin-top:auto;align-self:flex-start;background:#fff;color:var(--navy);border-radius:999px;padding:10px 18px;font-weight:900}
+
+/* password tracker */
+.track{position:sticky;top:64px;z-index:15;background:#fffffff2;backdrop-filter:blur(8px);box-shadow:0 1px 0 var(--sch)}
+.track .wrap{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding-block:12px}
+.track .lbl{font-weight:900;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--navy)}
+.pw{display:flex;gap:8px}
+.pc{position:relative;width:46px;height:46px;border-radius:50%;border:3px solid var(--navy);background:#fff;display:flex;align-items:center;justify-content:center;font:400 22px/1 "Archivo Black";color:var(--pen)}
+.pc small{position:absolute;right:-3px;bottom:-5px;font:900 11px/1 "Fira Sans";color:var(--navy);background:var(--yel);border-radius:999px;padding:3px 5px}
+.pc.on{animation:pop .5s var(--ez)}
+@keyframes pop{40%{transform:scale(1.25)}}
+.track .cnt{margin-left:auto;font-weight:800;font-size:14px;color:var(--soft)}
+
+/* stations */
+.stations{display:grid;gap:18px;padding-block:24px}
+.st{background:#fff;border-radius:28px;box-shadow:var(--e1);padding:22px;display:grid;gap:16px;border:2px solid transparent;transition:border-color .3s}
+.st.done{border-color:#0F7A4355}
+.st .hd{display:flex;align-items:center;gap:12px}
+.st .no{width:40px;height:40px;border-radius:12px;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font:400 20px/1 "Archivo Black";flex:none}
+.st.done .no{background:var(--green)}
+.st h3{font-size:24px}
+.st .type{font-weight:900;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
+.st .q{margin:0;font-weight:800;font-size:18px}
+.st .body{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.pic{width:170px;aspect-ratio:3/4;border-radius:18px;overflow:hidden;border:3px solid var(--navy);flex:none;background:#e7f0ff}
+.pic svg{width:100%;height:100%;display:block}
+.tiles{display:flex;gap:8px;flex-wrap:wrap}
+.tile{width:50px;height:58px;border-radius:14px;background:var(--sch);color:var(--navy);display:flex;align-items:center;justify-content:center;font:400 28px/1 "Archivo Black";box-shadow:0 4px 0 var(--ol)}
+.tile.hi{background:var(--yel)}
+/* answer cells */
+.ans{position:relative;display:inline-flex;gap:6px;cursor:text}
+.ans input{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;border:0;cursor:text}
+.cell{position:relative;width:48px;height:52px;border:2.5px solid var(--navy);border-radius:10px;background:#fff;display:flex;align-items:center;justify-content:center;font:400 27px/1 "Archivo Black";color:var(--pen)}
+.cell.circ::after{content:"";position:absolute;inset:5px;border-radius:50%;border:2.5px solid var(--acc)}
+.cell.cur{box-shadow:0 0 0 3px var(--yel)}
+.ans.bad{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.st.done .cell{background:#eaf6ef}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.msg{min-height:22px;margin:0;font-weight:800;font-size:15px;color:var(--soft)}
+.msg.ok{color:var(--green)}
+/* gap words */
+.gw{display:flex;gap:18px;flex-wrap:wrap}
+.gw div{display:flex;gap:4px}
+.gw span{width:40px;height:46px;border-radius:10px;background:var(--sch);display:flex;align-items:center;justify-content:center;font:400 22px/1 "Archivo Black";color:var(--navy)}
+.gw span.g{background:#fff;border:2.5px dashed var(--red);color:var(--pen)}
+/* word search */
+.ws{display:grid;gap:5px;user-select:none;touch-action:manipulation}
+.ws button{width:44px;height:44px;border:0;border-radius:10px;background:var(--sch);color:var(--navy);font:400 21px/1 "Archivo Black";cursor:pointer;padding:0}
+.ws button.sel{background:var(--yel)}
+.ws button.dec{background:#dfe5ff}
+.ws button.win{background:var(--green);color:#fff}
+@media (max-width:520px){.ws button{width:38px;height:38px;font-size:18px}.cell{width:40px;height:46px;font-size:23px}.pic{width:140px}.tile{width:44px;height:52px}}
+
+/* unlock */
+.unlock{padding-block:8px 32px;text-align:center}
+.unlock .btn{min-height:60px;font-size:18px;padding:0 34px}
+.unlock .btn[disabled]{background:var(--sch);color:var(--soft);cursor:not-allowed;box-shadow:none}
+
+/* reward */
+dialog{border:0;border-radius:32px;padding:0;max-width:min(560px,94vw);width:100%;box-shadow:0 20px 60px #0008;overflow:hidden}
+dialog::backdrop{background:#0a1755b3}
+.rw{background:var(--navy);color:#fff;padding:30px 26px 22px;text-align:center;position:relative}
+.rw .seal{font:900 13px/1 "Fira Sans";letter-spacing:.16em;text-transform:uppercase;color:var(--yel)}
+.rw h2{font-size:clamp(34px,7vw,48px);margin:12px 0 18px;display:inline-block}
+.rw .pw{justify-content:center}
+.rw .pc{width:56px;height:56px;font-size:28px;border-color:var(--yel)}
+.stars{display:flex;justify-content:center;gap:6px;margin:18px 0 4px}
+.stars .ms{font-size:40px;color:#ffffff40}.stars .ms.on{color:var(--yel)}
+.rw p{margin:6px 0 0;color:#dce4ff;font-weight:800}
+.rb{padding:22px 26px 26px;display:grid;gap:12px}
+.rb label{font-weight:900;font-size:14px;color:var(--navy)}
+.rb input{font:800 18px "Fira Sans";border:2px solid var(--ol);border-radius:14px;padding:12px 14px;width:100%}
+.rb input:focus{outline:none;border-color:var(--pen)}
+.rb .row{justify-content:center}
+.x{position:absolute;right:12px;top:12px;background:#ffffff1f;color:#fff;border:0;border-radius:50%;width:40px;height:40px;cursor:pointer}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:99}
+
+/* club */
+.club{background:var(--yel);color:var(--navy);border-radius:32px;padding:30px 26px;margin-block:8px 40px;display:grid;gap:16px;position:relative;overflow:hidden}
+.club h2{font-size:clamp(30px,5vw,42px)}
+.club p{margin:0;font-weight:800;max-width:520px}
+.perks{display:grid;gap:8px;margin:0;padding:0;list-style:none;font-weight:800}
+.perks li{display:flex;gap:10px;align-items:center}
+.perks .ms{color:var(--red)}
+.form{display:flex;gap:10px;flex-wrap:wrap}
+.form input{flex:1 1 220px;font:800 17px "Fira Sans";border:2px solid var(--navy);border-radius:999px;padding:12px 20px;background:#fff}
+.soc{display:flex;gap:10px;flex-wrap:wrap}
+.soc a{width:48px;height:48px;border-radius:50%;background:var(--navy);display:flex;align-items:center;justify-content:center}
+.soc svg{width:22px;height:22px;fill:#fff}.soc a span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.handle{font:400 22px/1 "Archivo Black";color:var(--navy)}
+.foot{background:var(--navy);color:#dfe5ff;font-size:14px;padding:26px 0;text-align:center}
+.foot a{color:#fff}
+.snack{position:fixed;left:50%;bottom:24px;transform:translate(-50%,140%);background:#1b2040;color:#fff;padding:14px 22px;border-radius:14px;font-weight:800;z-index:100;transition:transform .3s var(--ez);max-width:90vw}
+.snack.on{transform:translate(-50%,0)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+
+<header class="bar"><div class="wrap"><a href="/" aria-label="CROSSWOW home"><img src="/img/logo.webp" alt="CROSSWOW"></a><span class="chip"><span class="ms" aria-hidden="true">redeem</span>Bonus</span></div></header>
+
+<!-- chooser -->
+<section id="choose" hidden>
+ <div class="hero"><div class="wrap">
+  <div class="kick">From your CROSSWOW book</div>
+  <h1>Your bonus puzzle <em>is waiting.</em></h1>
+  <p>Pick your book to start. Five mini puzzles, one letter each, one password.</p>
+ </div></div>
+ <div class="wrap choose">
+  <a class="book a" href="/bonus-grownups-christmas2026/"><b>CROSSWOW Christmas</b><span>Picture Arrow Crosswords</span><span class="go">Start bonus →</span></a>
+  <a class="book k" href="/bonus-kids-christmas2026/"><b>CROSSWOW KIDS Christmas</b><span>Picture Arrow Crosswords</span><span class="go">Start bonus →</span></a>
+ </div>
+</section>
+
+<!-- puzzle -->
+<main id="play" hidden>
+ <div class="hero"><div class="wrap">
+  <div class="kick" id="kick"></div>
+  <h1 id="title"></h1>
+  <p id="sub"></p>
+ </div><img class="mascot" src="/img/jump.webp" alt="" aria-hidden="true"></div>
+
+ <div class="track" aria-label="Password tracker"><div class="wrap">
+  <span class="lbl">Password</span><div class="pw" id="pw"></div><span class="cnt" id="cnt"></span>
+ </div></div>
+
+ <div class="wrap">
+  <div class="stations" id="stations"></div>
+  <div class="unlock"><button class="btn y" id="unlockBtn" disabled><span class="ms" aria-hidden="true">lock_open</span><span id="unlockTxt"></span></button></div>
+
+  <section class="club" aria-labelledby="clubH">
+   <h2 id="clubH">Join the Puzzle Club</h2>
+   <p id="clubP">Be first to play the bonus puzzle from every new CROSSWOW edition.</p>
+   <ul class="perks">
+    <li><span class="ms" aria-hidden="true">extension</span>A new bonus puzzle with every edition</li>
+    <li><span class="ms" aria-hidden="true">visibility</span>First look at new themes and covers</li>
+    <li><span class="ms" aria-hidden="true">mark_email_read</span>Only puzzle news. No spam, unsubscribe anytime.</li>
+   </ul>
+   <form class="form" id="clubForm" name="bonus-club" method="POST" data-netlify="true" netlify-honeypot="company" novalidate>
+    <input type="hidden" name="form-name" value="bonus-club">
+    <input type="hidden" name="book" id="bookField" value="">
+    <p hidden><label>Leave empty <input name="company"></label></p>
+    <label for="email" hidden>Email</label>
+    <input id="email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="Your email" required>
+    <button class="btn" type="submit"><span class="ms" aria-hidden="true">mail</span>Join free</button>
+   </form>
+   <div class="row" style="gap:14px"><span class="handle">@thecrosswow</span><nav class="soc" aria-label="Follow CROSSWOW"><a href="https://www.instagram.com/thecrosswow" rel="noopener" aria-label="CROSSWOW on Instagram"><svg viewBox="0 0 24 24"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3zm5 3.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9zm0 2a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM17.3 5.4a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z"/></svg><span>Instagram</span></a><a href="https://www.tiktok.com/@thecrosswow" rel="noopener" aria-label="CROSSWOW on TikTok"><svg viewBox="0 0 24 24"><path d="M14 2h3a5 5 0 0 0 4 4v3a8 8 0 0 1-4-1.2V15a7 7 0 1 1-7-7v3.2A3.8 3.8 0 1 0 14 15z"/></svg><span>TikTok</span></a><a href="https://www.pinterest.com/thecrosswow" rel="noopener" aria-label="CROSSWOW on Pinterest"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.6 19.3c-.1-.8-.2-2 0-2.9l1.2-5s-.3-.6-.3-1.5c0-1.4.8-2.5 1.8-2.5.9 0 1.3.7 1.3 1.4 0 .9-.6 2.2-.9 3.4-.2 1 .5 1.9 1.6 1.9 1.9 0 3.3-2 3.3-4.9 0-2.6-1.8-4.3-4.5-4.3-3 0-4.8 2.3-4.8 4.6 0 .9.4 1.9.8 2.4l.1.4-.3 1.2c0 .2-.2.3-.4.2-1.4-.6-2.2-2.6-2.2-4.2 0-3.4 2.5-6.6 7.2-6.6 3.8 0 6.7 2.7 6.7 6.3 0 3.7-2.4 6.8-5.7 6.8-1.1 0-2.2-.6-2.5-1.3l-.7 2.6c-.2 1-.9 2.2-1.4 2.9A10 10 0 1 0 12 2z"/></svg><span>Pinterest</span></a><a href="https://x.com/thecrosswow" rel="noopener" aria-label="CROSSWOW on X"><svg viewBox="0 0 24 24"><path d="M17.8 3h3.1l-6.8 7.7 8 10.3h-6.2l-4.9-6.3L5.4 21H2.3l7.2-8.3L1.8 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg><span>X</span></a><a href="https://www.youtube.com/@thecrosswow" rel="noopener" aria-label="CROSSWOW on YouTube"><svg viewBox="0 0 24 24"><path d="M22 8.2a3 3 0 0 0-2.1-2.1C18 5.6 12 5.6 12 5.6s-6 0-7.9.5A3 3 0 0 0 2 8.2 31 31 0 0 0 1.6 12 31 31 0 0 0 2 15.8a3 3 0 0 0 2.1 2.1c1.9.5 7.9.5 7.9.5s6 0 7.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .4-3.8 31 31 0 0 0-.4-3.8zM10 15.1V8.9l5.2 3.1z"/></svg><span>YouTube</span></a></nav></div>
+  </section>
+ </div>
+</main>
+
+<dialog id="reward" aria-labelledby="rwH">
+ <div class="rw">
+  <button class="x" id="rwX" aria-label="Close"><span class="ms">close</span></button>
+  <div class="seal" id="rwSeal"></div>
+  <h2 id="rwH"></h2>
+  <div class="pw" id="rwPw"></div>
+  <div class="stars" id="stars" aria-label=""></div>
+  <p id="rwP"></p>
+ </div>
+ <div class="rb">
+  <label for="nm" id="nmL"></label>
+  <input id="nm" maxlength="24" autocomplete="given-name">
+  <div class="row">
+   <button class="btn" id="cert"><span class="ms" aria-hidden="true">download</span><span id="certT"></span></button>
+   <button class="btn o" id="share"><span class="ms" aria-hidden="true">ios_share</span>Challenge a friend</button>
+  </div>
+  <button class="btn t" id="toClub">Get the next bonus puzzle first →</button>
+ </div>
+</dialog>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div class="snack" id="snack" role="status"></div>
+
+<footer class="foot">Life is more fun with a little WOW. · <a href="/">crosswow.com</a> · © 2026 CROSSWOW™</footer>
+
+<script>
+const $=id=>document.getElementById(id);
+const SNOWMAN=`<svg viewBox="0 0 150 200" role="img" aria-label="Picture clue"><rect width="150" height="200" fill="#dbe8ff"/><circle cx="20" cy="30" r="3" fill="#fff"/><circle cx="125" cy="22" r="4" fill="#fff"/><circle cx="110" cy="60" r="3" fill="#fff"/><circle cx="30" cy="90" r="3.5" fill="#fff"/><circle cx="135" cy="105" r="3" fill="#fff"/><path d="M0 172q75-22 150 0v28H0z" fill="#fff"/><path d="M40 98 12 80M110 98l28-20" stroke="#6b3f1f" stroke-width="5" stroke-linecap="round"/><path d="M18 76l-8 2M14 84l-6-6M132 74l8 1M136 82l6-6" stroke="#6b3f1f" stroke-width="4" stroke-linecap="round"/><circle cx="75" cy="146" r="36" fill="#fff" stroke="#0A1755" stroke-width="4"/><circle cx="75" cy="96" r="27" fill="#fff" stroke="#0A1755" stroke-width="4"/><circle cx="75" cy="56" r="21" fill="#fff" stroke="#0A1755" stroke-width="4"/><path d="M53 74q22 9 44 0v9q-22 9-44 0z" fill="#E00808"/><path d="M84 80l8 20 10-3-8-18z" fill="#E00808"/><rect x="58" y="16" width="34" height="22" rx="3" fill="#0A1755"/><rect x="50" y="35" width="50" height="7" rx="3" fill="#0A1755"/><rect x="58" y="29" width="34" height="5" fill="#E00808"/><circle cx="68" cy="52" r="3.2" fill="#0A1755"/><circle cx="82" cy="52" r="3.2" fill="#0A1755"/><path d="M75 58l18 4-18 3z" fill="#f28a1d"/><circle cx="75" cy="92" r="3.5" fill="#0A1755"/><circle cx="75" cy="106" r="3.5" fill="#0A1755"/><circle cx="75" cy="134" r="3.5" fill="#0A1755"/><circle cx="75" cy="150" r="3.5" fill="#0A1755"/></svg>`;
+const CANDLE=`<svg viewBox="0 0 150 200" role="img" aria-label="Picture clue"><rect width="150" height="200" fill="#f6efe3"/><circle cx="75" cy="58" r="40" fill="#FFD600" opacity=".18"/><circle cx="75" cy="58" r="24" fill="#FFD600" opacity=".25"/><path d="M75 30c11 14 13 25 0 38-13-13-11-24 0-38z" fill="#f59a1b"/><path d="M75 44c6 8 6 14 0 21-6-7-6-13 0-21z" fill="#FFD600"/><path d="M75 66v8" stroke="#0A1755" stroke-width="3" stroke-linecap="round"/><rect x="56" y="74" width="38" height="86" rx="6" fill="#E00808"/><path d="M62 74v20q0 6 5 6t5-6V74" fill="#ff5a4f" opacity=".7"/><rect x="62" y="84" width="6" height="66" rx="3" fill="#fff" opacity=".22"/><path d="M40 162h70l8 10H32z" fill="#0A1755"/><rect x="28" y="171" width="94" height="9" rx="4" fill="#0A1755"/><path d="M34 160c4-14 18-16 24-6-10 2-14 8-24 6zM116 160c-4-14-18-16-24-6 10 2 14 8 24 6z" fill="#0F7A43"/><circle cx="66" cy="160" r="5" fill="#E00808"/><circle cx="76" cy="163" r="5" fill="#E00808"/><circle cx="85" cy="159" r="5" fill="#E00808"/></svg>`;
+const enc=s=>btoa(s.split('').reverse().join('')),dec=s=>atob(s).split('').reverse().join('');
+const BOOKS={
+ kids:{name:"CROSSWOW KIDS Christmas",kick:"CROSSWOW KIDS · Bonus puzzle",title:"Crack the <em>bonus password!</em>",sub:"Five mini puzzles. Every one gives you a letter. Put them together to crack the password.",verb:"Crack",
+  st:[
+   {t:"pic",type:"Picture puzzle",q:"Who is this?",a:"SNOWMAN",c:4,svg:SNOWMAN,h:"He melts when the sun comes out."},
+   {t:"ws",type:"Word search",q:"Find the jolly man in red. Tap his first letter, then his last.",a:"SANTA",c:1,n:6,grid:"SANTADTPBELLAPMGPURPDIOYNWPFYMYRMTMO",words:{SANTA:[0,0,4,0],STAR:[0,0,0,3],GIFT:[3,2,3,5],BELL:[2,1,5,1]},h:"Look at the very first row."},
+   {t:"scr",type:"Unscramble",q:"Mix these letters into Santa's ride.",a:"SLEIGH",c:4,tiles:"HGELSI",h:"Reindeer pull it through the snow."},
+   {t:"alt",type:"Every 2nd letter",q:"Read every 2nd letter.",a:"ICE",c:0,tiles:"PIWCBE",h:"Start with the 2nd tile: I."},
+   {t:"gap",type:"Fill the gap",q:"One letter fills all three gaps.",a:"C",c:0,words:["_OOKIE","_ANDY","_UP"],h:"Something sweet: _ANDY."}
+  ]},
+ christmas:{name:"CROSSWOW Christmas",kick:"CROSSWOW Christmas · Bonus puzzle",title:"One more <em>password.</em>",sub:"Five mini puzzles, five puzzle styles. Each one unlocks a letter. Together they unlock the bonus password.",verb:"Unlock",
+  st:[
+   {t:"pic",type:"Picture puzzle",q:"Name the picture.",a:"CANDLE",c:0,svg:CANDLE,h:"It gives light with a small flame."},
+   {t:"ws",type:"Word search",q:"Find what hangs on the front door. Tap its first letter, then its last.",a:"WREATH",c:5,n:7,grid:"FROSTVMBWCYCPBCMRPCBEBKGEKBLUPPLAPLCYKMOTNCMNBPWH",words:{WREATH:[1,1,6,6],FROST:[0,0,4,0],GLOW:[2,3,5,6],BELL:[6,1,6,4]},h:"It runs diagonally, down to the right."},
+   {t:"scr",type:"Unscramble",q:"Rearrange the letters: shiny tree trim.",a:"TINSEL",c:4,tiles:"LESNIT",h:"Sparkly strands draped on the tree."},
+   {t:"alt",type:"Every 2nd letter",q:"Read every 2nd letter.",a:"FEAST",c:1,tiles:"KFOEWAPSMT",h:"Start with the 2nd tile: F."},
+   {t:"gap",type:"Fill the gap",q:"One letter fills all three gaps.",a:"R",c:0,words:["_IBBON","CA_OL","PA_TY"],h:"Tied in a bow on a gift: _IBBON."}
+  ]}
+};
+// encode answers so they aren't plain in the source
+for(const b of Object.values(BOOKS))for(const s of b.st){s.e=enc(s.a);delete s.a}
+
+let S;
+const SLUG={kids_christmas_2026:'kids',grownups_christmas_2026:'christmas','bonus-kids-christmas2026':'kids','bonus-grownups-christmas2026':'christmas'};
+const PATH={kids:'/bonus-kids-christmas2026/',christmas:'/bonus-grownups-christmas2026/'};
+let key=location.pathname.split('/').map(s=>SLUG[s]).find(Boolean)||new URLSearchParams(location.search).get('book');
+const B=BOOKS[key];
+if(!B){$('choose').hidden=false}else start();
+
+function snack(t){const s=$('snack');s.textContent=t;s.classList.add('on');clearTimeout(s._t);s._t=setTimeout(()=>s.classList.remove('on'),2600)}
+function load(){try{return JSON.parse(localStorage.getItem('cw-bonus-'+key))||{}}catch(e){return{}}}
+function save(){try{localStorage.setItem('cw-bonus-'+key,JSON.stringify(S))}catch(e){}}
+function pwLetter(i){const s=B.st[i];return dec(s.e)[s.c]}
+function start(){
+ document.body.dataset.book=key;document.title=B.name+' · Bonus Puzzle';
+ $('kick').textContent=B.kick;$('title').innerHTML=B.title;$('sub').textContent=B.sub;
+ $('unlockTxt').textContent=B.verb+' the password';$('bookField').value=key;
+ $('play').hidden=false;S=load();S.done=S.done||[];S.hints=S.hints||0;
+ $('pw').innerHTML=B.st.map((s,i)=>`<div class="pc" id="pc${i}"><span></span><small>${i+1}</small></div>`).join('');
+ $('stations').innerHTML=B.st.map((s,i)=>stationHTML(s,i)).join('');
+ B.st.forEach((s,i)=>wire(s,i));
+ S.done.forEach(i=>markDone(i,true));refresh();
+}
+function cellsHTML(n,c,id){return `<label class="ans" id="ans${id}">`+Array.from({length:n},(_,j)=>`<span class="cell${j===c?' circ':''}"></span>`).join('')+`<input id="in${id}" maxlength="${n}" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Your answer, ${n} letters"></label>`}
+function stationHTML(s,i){
+ const n=dec(s.e).length;let mid='';
+ if(s.t==='pic')mid=`<div class="pic">${s.svg}</div><div style="display:grid;gap:10px">${cellsHTML(n,s.c,i)}</div>`;
+ if(s.t==='scr'||s.t==='alt')mid=`<div style="display:grid;gap:16px"><div class="tiles">${[...s.tiles].map((ch,j)=>`<span class="tile">${ch}</span>`).join('')}</div>${cellsHTML(n,s.c,i)}</div>`;
+ if(s.t==='gap')mid=`<div style="display:grid;gap:16px"><div class="gw">${s.words.map(w=>`<div>${[...w].map(ch=>ch==='_'?`<span class="g" data-g="${i}"></span>`:`<span>${ch}</span>`).join('')}</div>`).join('')}</div><div class="row">${cellsHTML(1,0,i)}</div></div>`;
+ if(s.t==='ws')mid=`<div class="ws" id="ws${i}" style="grid-template-columns:repeat(${s.n},auto)">${[...s.grid].map((ch,j)=>`<button type="button" data-j="${j}" aria-label="${ch}, row ${Math.floor(j/s.n)+1}, column ${j%s.n+1}">${ch}</button>`).join('')}</div><div style="display:grid;gap:10px">${cellsHTML(n,s.c,i)}</div>`;
+ return `<article class="st" id="st${i}"><div class="hd"><div class="no">${i+1}</div><div><div class="type">${s.type}</div><h3>${s.q}</h3></div></div><div class="body">${mid}</div><div class="row"><p class="msg" id="msg${i}" aria-live="polite"></p><button class="btn t" id="hint${i}" type="button" style="margin-left:auto"><span class="ms" aria-hidden="true">lightbulb</span>Hint</button></div></article>`;
+}
+function paint(i,v){const cells=$('ans'+i).querySelectorAll('.cell');cells.forEach((c,j)=>{c.textContent=v[j]||'';c.classList.toggle('cur',j===v.length&&document.activeElement===$('in'+i))});document.querySelectorAll(`[data-g="${i}"]`).forEach(g=>g.textContent=v)}
+function wire(s,i){
+ const inp=$('in'+i),ans=dec(s.e);
+ const sync=()=>{const v=inp.value.toUpperCase().replace(/[^A-Z]/g,'').slice(0,ans.length);inp.value=v;paint(i,v);
+  if(v.length===ans.length){if(v===ans)solve(i);else{$('ans'+i).classList.remove('bad');void $('ans'+i).offsetWidth;$('ans'+i).classList.add('bad');$('msg'+i).className='msg';$('msg'+i).textContent=key==='kids'?'So close! Try again.':'Not quite. Try again.';}}};
+ inp.addEventListener('input',sync);inp.addEventListener('focus',()=>paint(i,inp.value));inp.addEventListener('blur',()=>paint(i,inp.value));
+ $('hint'+i).addEventListener('click',()=>{if(!S.done.includes(i)){S.hints++;save()}$('msg'+i).className='msg';$('msg'+i).textContent='Hint: '+s.h;$('hint'+i).hidden=true;refresh()});
+ if(s.t==='ws'){inp.readOnly=true;inp.tabIndex=-1;let first=null;const g=$('ws'+i),bt=[...g.children];
+  g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||S.done.includes(i))return;const j=+b.dataset.j;
+   if(first===null){first=j;b.classList.add('sel');return}
+   const x1=first%s.n,y1=Math.floor(first/s.n),x2=j%s.n,y2=Math.floor(j/s.n);bt[first].classList.remove('sel');first=null;
+   for(const [w,p] of Object.entries(s.words)){const m=(p[0]===x1&&p[1]===y1&&p[2]===x2&&p[3]===y2)||(p[0]===x2&&p[1]===y2&&p[2]===x1&&p[3]===y1);if(!m)continue;
+    const cl=cellsOf(p,s.n);if(w===ans){cl.forEach(k=>bt[k].classList.add('win'));inp.value=ans;paint(i,ans);solve(i)}else{cl.forEach(k=>bt[k].classList.add('dec'));$('msg'+i).className='msg';$('msg'+i).textContent=`Nice find: ${w}. But that's not the one.`}return}
+   $('msg'+i).className='msg';$('msg'+i).textContent='Tap the first letter, then the last letter of the word.'});}
+}
+function cellsOf(p,n){const [x1,y1,x2,y2]=p,dx=Math.sign(x2-x1),dy=Math.sign(y2-y1),L=Math.max(Math.abs(x2-x1),Math.abs(y2-y1));return Array.from({length:L+1},(_,k)=>(y1+dy*k)*n+x1+dx*k)}
+function solve(i){if(!S.done.includes(i)){S.done.push(i);save()}markDone(i,false);refresh()}
+function markDone(i,quiet){const s=B.st[i],ans=dec(s.e),inp=$('in'+i);inp.value=ans;inp.readOnly=true;paint(i,ans);$('st'+i).classList.add('done');$('hint'+i).hidden=true;
+ $('msg'+i).className='msg ok';$('msg'+i).textContent=`Letter ${i+1} unlocked: ${ans[s.c]}`;
+ if(s.t==='ws'){const bt=[...$('ws'+i).children];cellsOf(s.words[ans],s.n).forEach(k=>bt[k].classList.add('win'))}
+ const pc=$('pc'+i);pc.querySelector('span').textContent=ans[s.c];if(!quiet){pc.classList.remove('on');void pc.offsetWidth;pc.classList.add('on');
+  const nx=B.st.findIndex((_,k)=>!S.done.includes(k));if(nx>=0)setTimeout(()=>$('st'+nx).scrollIntoView({behavior:'smooth',block:'center'}),700)}}
+function refresh(){const d=S.done.length;$('cnt').textContent=`${d} of 5`;$('unlockBtn').disabled=d<5;if(d===5&&!S.shown){S.shown=1;save();setTimeout(()=>$('unlockBtn').scrollIntoView({behavior:'smooth',block:'center'}),800)}}
+function stars(){return S.hints===0?3:S.hints<=2?2:1}
+function password(){return B.st.map((_,i)=>pwLetter(i)).join('')}
+
+$('unlockBtn').addEventListener('click',()=>{
+ const k=key==='kids',st=stars();
+ $('rwSeal').textContent=k?'Bonus password cracked!':'Bonus password unlocked';
+ $('rwH').textContent=k?'You did it, Puzzle Hero!':'Beautifully solved.';
+ $('rwPw').innerHTML=[...password()].map((c,i)=>`<div class="pc"><span>${c}</span><small>${i+1}</small></div>`).join('');
+ $('stars').innerHTML=[0,1,2].map(j=>`<span class="ms${j<st?' on':''}">${k?'star':'circle'}</span>`).join('');
+ $('stars').setAttribute('aria-label',`${st} of 3 ${k?'stars':'dots'}`);
+ $('rwP').textContent=st===3?(k?'3 stars! No hints at all. Amazing!':'A perfect solve: no hints needed.'):st===2?(k?'2 stars! Solve the next bonus with no hints for 3.':'Well done. Next time, try it with no hints.'):(k?'1 star! Every puzzle hero starts somewhere.':'Solved. Every password counts.');
+ $('nmL').textContent=k?'Your name for your Puzzle Hero badge':'Your name for your bonus card';
+ $('certT').textContent=k?'Get my badge':'Get my card';
+ $('reward').showModal();confetti();
+});
+$('rwX').addEventListener('click',()=>$('reward').close());
+$('toClub').addEventListener('click',()=>{$('reward').close();$('clubH').scrollIntoView({behavior:'smooth'});setTimeout(()=>$('email').focus(),600)});
+$('share').addEventListener('click',async()=>{const t=`I ${key==='kids'?'cracked':'unlocked'} the CROSSWOW bonus password. Can you? Five mini puzzles, one password.`,u=location.origin+PATH[key];
+ try{if(navigator.share){await navigator.share({title:'CROSSWOW Bonus Puzzle',text:t,url:u});return}await navigator.clipboard.writeText(t+' '+u);snack('Link copied. Send it to a friend!')}catch(e){}});
+
+function img(src){return new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src})}
+function rr(c,x,y,w,h,r){c.beginPath();c.roundRect(x,y,w,h,r)}
+$('cert').addEventListener('click',async()=>{
+ const name=($('nm').value.trim()||(key==='kids'?'Puzzle Hero':'Puzzle Solver')).slice(0,24),k=key==='kids',st=stars(),pw=password();
+ try{await Promise.all([document.fonts.load('40px "Archivo Black"'),document.fonts.load('900 40px "Fira Sans"'),document.fonts.load('800 40px "Fira Sans"'),document.fonts.load('40px "Material Symbols Rounded"')])}catch(e){}
+ const cv=document.createElement('canvas');cv.width=1080;cv.height=1350;const c=cv.getContext('2d');
+ const logo=await img('/img/logo.webp'),masc=k?await img('/img/jump.webp'):null,icon=k?null:await img('/img/icon.png');
+ c.fillStyle='#0A1755';c.fillRect(0,0,1080,1350);
+ c.fillStyle=k?'#d7261e':'#0F7A43';c.beginPath();c.arc(1000,90,230,0,7);c.fill();c.fillStyle='#1C3A96';c.beginPath();c.arc(60,1330,260,0,7);c.fill();
+ c.fillStyle='#fff';rr(c,70,70,330,100,50);c.fill();if(logo)c.drawImage(logo,100,88,226,62);
+ c.textAlign='left';c.fillStyle='#FFD600';c.font='900 30px "Fira Sans"';c.fillText(k?'PUZZLE HERO · BONUS BADGE':'BONUS PASSWORD · UNLOCKED',80,280);
+ c.save();c.fillStyle='#fff';c.font='96px "Archivo Black"';let fs=96;while(c.measureText(name).width>900&&fs>44){fs-=4;c.font=fs+'px "Archivo Black"'}c.fillText(name,80,400);c.restore();
+ c.fillStyle='#dce4ff';c.font='800 38px "Fira Sans"';c.fillText(k?'cracked the bonus password of':'unlocked the bonus password of',80,480);
+ c.fillStyle='#fff';c.font='900 40px "Fira Sans"';c.fillText(B.name,80,535);
+ // password circles
+ const sx=80;[...pw].forEach((ch,i)=>{const x=sx+70+i*150,y=700;c.fillStyle='#fff';c.beginPath();c.arc(x,y,62,0,7);c.fill();c.lineWidth=8;c.strokeStyle='#FFD600';c.stroke();c.fillStyle='#1C3A96';c.font='64px "Archivo Black"';c.textAlign='center';c.fillText(ch,x,724);c.textAlign='left'});
+ // stars / dots
+ c.font='80px "Material Symbols Rounded"';for(let j=0;j<3;j++){c.fillStyle=j<st?'#FFD600':'#ffffff33';c.fillText(k?'star':'circle',80+j*96,900)}
+ c.fillStyle='#dce4ff';c.font='800 30px "Fira Sans"';c.fillText(new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'}),80,970);
+ if(masc)c.drawImage(masc,640,820,370,460);if(icon)c.drawImage(icon,800,960,200,200);
+ c.fillStyle='#FFD600';c.font='900 34px "Fira Sans"';c.fillText('crosswow.com · @thecrosswow',80,1240);
+ cv.toBlob(async b=>{const f=new File([b],'CROSSWOW-bonus-'+(k?'badge':'card')+'.png',{type:'image/png'});
+  try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'CROSSWOW'});return}}catch(e){}
+  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=f.name;a.click();snack(k?'Badge saved!':'Card saved.')},'image/png');
+});
+
+function confetti(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const cv=$('fx'),c=cv.getContext('2d');cv.width=innerWidth;cv.height=innerHeight;const col=['#FFD600','#E00808','#1C3A96','#0F7A43','#fff'];
+ const P=Array.from({length:160},()=>({x:innerWidth/2,y:innerHeight/2.4,vx:(Math.random()-.5)*16,vy:-Math.random()*16-4,s:6+Math.random()*8,r:Math.random()*6,c:col[Math.random()*5|0]}));let t=0;
+ (function f(){c.clearRect(0,0,cv.width,cv.height);P.forEach(p=>{p.vy+=.45;p.x+=p.vx;p.y+=p.vy;p.r+=.2;c.save();c.translate(p.x,p.y);c.rotate(p.r);c.fillStyle=p.c;c.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);c.restore()});if(++t<150)requestAnimationFrame(f);else c.clearRect(0,0,cv.width,cv.height)})()}
+
+$('clubForm').addEventListener('submit',e=>{e.preventDefault();const em=$('email'),v=em.value.trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)){snack('Please enter a valid email address.');em.focus();return}
+ if(!/(^|\.)crosswow\.com$|netlify\.app$/.test(location.hostname)){snack('Thanks! Sign-ups open when crosswow.com goes live.');return}
+ fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData($('clubForm'))).toString()}).then(r=>{if(!r.ok)throw 0;em.value='';snack("You're in! The next bonus puzzle comes to you first.")}).catch(()=>snack('Something went wrong. Please try again in a minute.'))});
+</script>
+</body>
+</html>
