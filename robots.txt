@@ -1,3 +1,7 @@
 User-agent: *
 Allow: /
+Disallow: /bonus/
+Disallow: /bonus-kids-christmas2026/
+Disallow: /bonus-grownups-christmas2026/
+
 Sitemap: https://crosswow.com/sitemap.xml
