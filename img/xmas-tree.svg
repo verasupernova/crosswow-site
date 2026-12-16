@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c3a96"/><stop offset="1" stop-color="#0a1755"/></linearGradient>
+<linearGradient id="t" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1f9a57"/><stop offset=".55" stop-color="#15804a"/><stop offset="1" stop-color="#0c6136"/></linearGradient>
+<radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffe45c" stop-opacity=".75"/><stop offset="1" stop-color="#ffe45c" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="300" height="300" fill="url(#sky)"/>
+<g fill="#fff" opacity=".85"><circle cx="34" cy="40" r="3"/><circle cx="262" cy="56" r="2.5"/><circle cx="58" cy="118" r="2"/><circle cx="250" cy="132" r="3"/><circle cx="24" cy="190" r="2.5"/><circle cx="276" cy="200" r="2"/><circle cx="96" cy="64" r="1.8"/><circle cx="214" cy="24" r="2"/></g>
+<path d="M0 252 Q75 230 150 246 T300 240 V300 H0Z" fill="#eaf1ff"/>
+<path d="M0 266 Q90 252 170 264 T300 258 V300 H0Z" fill="#fff"/>
+<rect x="136" y="222" width="28" height="34" rx="4" fill="#7a4a24"/>
+<path d="M150 46 L214 128 H186 L232 186 H198 L248 236 H52 L102 186 H68 L114 128 H86Z" fill="url(#t)" stroke="#0a4d2b" stroke-width="4" stroke-linejoin="round"/>
+<path d="M98 160 Q150 182 206 152" fill="none" stroke="#FFD600" stroke-width="5" stroke-linecap="round"/>
+<path d="M82 212 Q150 236 222 204" fill="none" stroke="#FFD600" stroke-width="5" stroke-linecap="round"/>
+<g stroke="#0a1755" stroke-width="2.5"><circle cx="128" cy="118" r="9" fill="#E00808"/><circle cx="172" cy="132" r="9" fill="#2f6bff"/><circle cx="116" cy="178" r="10" fill="#FFD600"/><circle cx="182" cy="182" r="10" fill="#E00808"/><circle cx="150" cy="150" r="8" fill="#fff"/><circle cx="100" cy="226" r="10" fill="#2f6bff"/><circle cx="150" cy="210" r="10" fill="#fff"/><circle cx="204" cy="228" r="10" fill="#FFD600"/></g>
+<circle cx="150" cy="44" r="40" fill="url(#glow)"/>
+<path d="M150 18 l8.8 17.8 19.6 2.9 -14.2 13.8 3.4 19.5 -17.6 -9.2 -17.6 9.2 3.4 -19.5 -14.2 -13.8 19.6 -2.9z" fill="#FFD600" stroke="#0a1755" stroke-width="3" stroke-linejoin="round"/>
+<g stroke="#0a1755" stroke-width="3" stroke-linejoin="round"><rect x="58" y="238" width="44" height="36" rx="4" fill="#E00808"/><rect x="198" y="242" width="40" height="32" rx="4" fill="#2f6bff"/></g>
+<g fill="#FFD600"><rect x="76" y="238" width="8" height="36"/><rect x="214" y="242" width="8" height="32"/></g>
+<g fill="#fff"><rect x="58" y="252" width="44" height="7"/><rect x="198" y="254" width="40" height="7"/></g>
+</svg>

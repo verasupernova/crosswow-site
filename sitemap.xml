@@ -7,4 +7,19 @@
     <image:image><image:loc>https://crosswow.com/img/cover-christmas.webp</image:loc></image:image>
     <image:image><image:loc>https://crosswow.com/img/logo.webp</image:loc></image:image>
   </url>
+  <url>
+    <loc>https://crosswow.com/free-printable-christmas-crossword/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <image:image><image:loc>https://crosswow.com/img/xmas-crossword-preview.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://crosswow.com/christmas-crossword-book-for-kids/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <image:image><image:loc>https://crosswow.com/img/cover-kids.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://crosswow.com/christmas-crossword-book-for-adults/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <image:image><image:loc>https://crosswow.com/img/cover-christmas.webp</image:loc></image:image>
+  </url>
 </urlset>
